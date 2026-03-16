@@ -395,13 +395,18 @@ export default function AdminDashboard() {
       });
 
       if (response.ok) {
-        toast.success('User deleted');
+        const roleLabel = userToDelete?.role === 'recruiter' ? 'Recruiter' : 'Candidate';
+        const userName = userToDelete?.name || 'User';
+        toast.success(`${roleLabel} "${userName}" deleted successfully`);
+        setDeleteUserDialogOpen(false);
+        setUserToDelete(null);
         fetchData(); // Refresh data
       } else {
-        toast.error('Failed to delete user');
+        const data = await response.json().catch(() => ({}));
+        toast.error(data.message || 'Failed to delete user. Please try again.');
       }
     } catch (error) {
-      toast.error('Error deleting user');
+      toast.error('Network error — could not delete user.');
     }
   };
 
